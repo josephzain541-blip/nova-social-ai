@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA SOCIAL AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#080b14;color:white;
+font-family:Arial,sans-serif;padding:20px
+}
+header{border-bottom:1px solid #252b3c;padding-bottom:18px}
+h1{color:#a78bfa;letter-spacing:3px}
+.status{color:#4ade80;font-size:13px}
+.card{
+background:#141a29;padding:18px;
+border:1px solid #30364a;
+border-radius:14px;margin-top:15px
+}
+.agent{display:flex;justify-content:space-between;align-items:center}
+.online{color:#4ade80;font-size:12px}
+button{
+background:#8055e8;color:white;border:0;
+padding:13px;border-radius:9px;width:100%;
+margin-top:10px;font-weight:bold
+}
+input{
+width:100%;padding:14px;background:#20283b;
+border:1px solid #424b65;color:white;
+border-radius:9px;margin-top:10px
+}
+#output{white-space:pre-wrap;color:#c4b5fd}
+</style>
+</head>
+<body>
+
+<header>
+<h1>NOVA SOCIAL AI</h1>
+<p>Multi-Agent Command Center</p>
+<span class="status">● SYSTEM ONLINE</span>
+</header>
+
+<h3>YOUR AI TEAM</h3>
+
+<div class="card agent">🧠 Researcher <span class="online">ONLINE</span></div>
+<div class="card agent">✍️ Editor <span class="online">ONLINE</span></div>
+<div class="card agent">📊 Planner <span class="online">ONLINE</span></div>
+<div class="card agent">🚀 Uploader <span class="online">ONLINE</span></div>
+
+<div class="card">
+<h3>CEO VOICE COMMAND</h3>
+<input id="command" placeholder="Give your agents a task...">
+<button onclick="sendCommand()">SEND COMMAND</button>
+<button onclick="speak()">🎙️ SPEAK COMMAND</button>
+</div>
+
+<div class="card">
+<h3>AGENT ACTIVITY</h3>
+<p id="output">NOVA is waiting for your command...</p>
+</div>
+
+<script>
+function sendCommand(){
+let task=document.getElementById("command").value;
+if(!task.trim())return;
+document.getElementById("output").textContent=
+"CEO:
